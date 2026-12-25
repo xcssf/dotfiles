@@ -38,13 +38,13 @@ fi
 
 
 {{- $target := "" -}}
-{{- $zoxideTarget := "" -}}
+{{- $portableTarget := "" -}}
 {{- if eq .chezmoi.os "linux" -}}
   {{- $target = "unknown-linux-gnu" -}}
-  {{- $zoxideTarget = "unknown-linux-musl" -}}
+  {{- $portableTarget = "unknown-linux-musl" -}}
 {{- else if eq .chezmoi.os "darwin" -}}
   {{- $target = "apple-darwin" -}}
-  {{- $zoxideTarget = "apple-darwin" -}}
+  {{- $portableTarget = "apple-darwin" -}}
 {{- end }}
    
 if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
@@ -54,11 +54,16 @@ if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
   zinit light atuinsh/atuin
   zinit ice as"command" atclone"./install --bin" atpull"%atclone" pick"bin/fzf"
   zinit light junegunn/fzf
-  zinit ice as"command" from"gh-r" bpick"starship-${_zinit_arch}-{{ $target }}.tar.gz" pick"starship" nocompile
+  zinit ice as"command" from"gh-r" bpick"starship-${_zinit_arch}-{{ $portableTarget }}.tar.gz" pick"starship" nocompile
   zinit light starship/starship
-  zinit ice as"command" from"gh-r" bpick"zoxide-*-${_zinit_arch}-{{ $zoxideTarget }}.tar.gz" pick"zoxide" nocompile
+  zinit ice as"command" from"gh-r" bpick"zoxide-*-${_zinit_arch}-{{ $portableTarget }}.tar.gz" pick"zoxide" nocompile
   zinit light ajeetdsouza/zoxide
   zinit light zsh-users/zsh-autosuggestions
+  # Multiline history suggestions can displace the cursor during redraw.
+  ZSH_AUTOSUGGEST_HISTORY_IGNORE="${ZSH_AUTOSUGGEST_HISTORY_IGNORE:+($ZSH_AUTOSUGGEST_HISTORY_IGNORE)|}"$'*\n*'
+  unset ZSH_AUTOSUGGEST_USE_ASYNC
+  # Drop the old suggestion on Backspace, even when more keys are queued.
+  ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(backward-delete-char)
   unset _zinit_arch
 else
   print -u2 "zsh: Zinit unavailable; plugin-managed Atuin, zoxide, Starship, and fzf are disabled"

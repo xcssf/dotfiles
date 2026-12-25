@@ -1,7 +1,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 add_newline = false
 palette = "catppuccin_frappe"
-format = "$username$directory$git_branch$git_status$cmd_duration$status$character"
+format = "$username$directory$git_branch$git_status$cmd_duration$status$line_break$character"
 
 [palettes.catppuccin_frappe]
 rosewater = "#f2d5cf"
