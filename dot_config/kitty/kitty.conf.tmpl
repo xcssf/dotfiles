@@ -9,6 +9,9 @@ font_family      FiraCode Nerd Font Mono
 bold_font        auto
 italic_font      auto
 bold_italic_font auto
+{{ if eq .chezmoi.os "darwin" }}
+symbol_map U+1F300-U+1FAFF Apple Color Emoji
+{{ end }}
 
 # LAYOUT
 enabled_layouts tall
@@ -32,10 +35,15 @@ hide_window_decorations no
 # Scrollback
 scrollback_lines 9999
 
+# Paste
+paste_actions quote-urls-at-prompt
+
 # SHORTCUTS
 kitty_mod ctrl+shift
 map kitty_mod+enter new_window
 map kitty_mod+w close_window
+# Cmd+Q closes only the current OS window instead of quitting all of kitty
+map cmd+q close_os_window
 map kitty_mod+left previous_window
 map kitty_mod+right next_window
 # Lignes ~2200
@@ -43,3 +51,4 @@ map kitty_mod+right next_window
 # MULTIPLEXER
 allow_remote_control yes
 listen_on unix:/tmp/kitty-rc-$(USER)
+confirm_os_window_close 0

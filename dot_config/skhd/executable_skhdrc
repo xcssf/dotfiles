@@ -1,3 +1,2 @@
-# TERMINAL
-#ctrl + alt - space : kitty -d ~
-cmd - return : kitty -d ~
+cmd - return : /opt/homebrew/bin/kitty -d ~
+cmd + shift - return : /opt/homebrew/bin/kitty -d ~ /opt/homebrew/bin/orb -w /home/audit

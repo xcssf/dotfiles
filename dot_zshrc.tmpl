@@ -6,6 +6,22 @@ path+=("$HOME/.local/bin")
 path+=("$HOME/.bun/bin")
 
 # === MACHINE-LOCAL ===
+{{ if eq .chezmoi.os "darwin" -}}
+# export SSL_CERT_FILE="$HOME/.certs/ca-bundle.pem"
+# export CURL_CA_BUNDLE="$SSL_CERT_FILE"
+# export REQUESTS_CA_BUNDLE="$SSL_CERT_FILE"
+# export GIT_SSL_CAINFO="$SSL_CERT_FILE"
+# export NODE_EXTRA_CA_CERTS="$HOME/.certs/corp-root.pem"
+
+# Start the OrbStack shell in /home/audit instead of mirroring the macOS cwd
+orb() {
+  if [ $# -eq 0 ]; then
+    command orb -w /home/audit
+  else
+    command orb "$@"
+  fi
+}
+{{ end }}
 {{ if eq .chezmoi.os "linux" -}}
 [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
 {{ end}}
@@ -22,6 +38,7 @@ setopt HIST_REDUCE_BLANKS
 setopt INC_APPEND_HISTORY
 setopt HIST_IGNORE_DUPS
 setopt autocd extendedglob
+# Use Emacs-style editing keys.
 bindkey -e
 
 
@@ -50,8 +67,8 @@ fi
 if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
   source "$ZINIT_HOME/zinit.zsh"
   _zinit_arch="${$(uname -m)/arm64/aarch64}"
-  zinit ice as"command" from"gh-r" bpick"atuin-${_zinit_arch}-{{ $target }}.tar.gz" mv"atuin*/atuin -> atuin" pick"atuin" atclone"./atuin init zsh > init.zsh; ./atuin gen-completions --shell zsh > _atuin" atpull"%atclone"
-  zinit light atuinsh/atuin
+  # zinit ice as"command" from"gh-r" bpick"atuin-${_zinit_arch}-{{ $target }}.tar.gz" mv"atuin*/atuin -> atuin" pick"atuin" atclone"./atuin init zsh > init.zsh; ./atuin gen-completions --shell zsh > _atuin" atpull"%atclone"
+  # zinit light atuinsh/atuin
   zinit ice as"command" atclone"./install --bin" atpull"%atclone" pick"bin/fzf"
   zinit light junegunn/fzf
   zinit ice as"command" from"gh-r" bpick"starship-${_zinit_arch}-{{ $target }}.tar.gz" pick"starship" nocompile
@@ -61,7 +78,7 @@ if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
   zinit light zsh-users/zsh-autosuggestions
   unset _zinit_arch
 else
-  print -u2 "zsh: Zinit unavailable; plugin-managed Atuin, zoxide, Starship, and fzf are disabled"
+  print -u2 "zsh: Zinit unavailable; plugin-managed zoxide, Starship, and fzf are disabled"
 fi
 {{ end }}
 
@@ -78,14 +95,14 @@ zstyle ':completion:*' max-errors 5
 
 {{ if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") -}}
 # Source generated Atuin init after compinit so widgets and completions register.
-if (( $+functions[zinit] )); then
-  ATUIN_INIT="${ZINIT[PLUGINS_DIR]}/atuinsh---atuin/init.zsh"
-  [[ -r "$ATUIN_INIT" ]] && source "$ATUIN_INIT"
-fi
+# if (( $+functions[zinit] )); then
+#   ATUIN_INIT="${ZINIT[PLUGINS_DIR]}/atuinsh---atuin/init.zsh"
+#   [[ -r "$ATUIN_INIT" ]] && source "$ATUIN_INIT"
+# fi
 
-# Keep Atuin's Ctrl-R widget; fzf still supplies its other ZLE widgets.
+# Use fzf for Ctrl-R history search and its other ZLE widgets.
 if command -v fzf >/dev/null 2>&1; then
-  FZF_CTRL_R_COMMAND= source <(fzf --zsh)
+  source <(fzf --zsh)
 fi
 {{- end }}
 
@@ -124,12 +141,17 @@ alias df='df -h' free='free -m'
 # Apply after plugin integrations. Emacs mode does not bind these terminal
 # sequences by default; an unbound sequence can insert its trailing '~'.
 zmodload zsh/terminfo
-# Standard xterm/Windows Terminal sequences, including legacy Ctrl+Delete.
+# Ctrl+Backspace (Kitty's Ctrl+H): delete the previous word.
+bindkey -M emacs '^H' backward-kill-word
+# Delete: remove the next character.
 bindkey -M emacs '^[[3~' delete-char
+# Ctrl+Delete: remove the next word.
 bindkey -M emacs '^[[3;5~' kill-word
+# Ctrl+Delete: legacy sequence.
 bindkey -M emacs '^[[3^' kill-word
-# Prefer terminal-specific sequences when terminfo provides them.
+# Delete: terminal-specific sequence.
 [[ -n ${terminfo[kdch1]} ]] && bindkey -M emacs "${terminfo[kdch1]}" delete-char
+# Ctrl+Delete: terminal-specific sequence.
 [[ -n ${terminfo[kDC5]} ]] && bindkey -M emacs "${terminfo[kDC5]}" kill-word
 
 
