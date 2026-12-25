@@ -105,10 +105,13 @@ zstyle ':completion:*' max-errors 5
 #   [[ -r "$ATUIN_INIT" ]] && source "$ATUIN_INIT"
 # fi
 
-# Use fzf for Ctrl-R history search and its other ZLE widgets.
+# FZF
 if command -v fzf >/dev/null 2>&1; then
   source <(fzf --zsh)
 fi
+export FZF_CTRL_R_OPTS='--height 10 --layout reverse --border'
+bindkey '^[[A' fzf-history-widget
+bindkey '^R' history-incremental-search-backward
 {{- end }}
 
 
