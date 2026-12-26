@@ -1,0 +1,237 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.25.0/stablebar.schema.json",
+  "theme": {
+    "id": "clear"
+  },
+  "bar": {
+    "offset": 0,
+    "appearance": null,
+    "position": "top"
+  },
+  "widgets": [
+    {
+      "id": "apple",
+      "type": "appleMenu",
+      "position": "left"
+    },
+    {
+      "id": "app-menu",
+      "type": "appMenu",
+      "position": "left",
+      "expandOnHover": true,
+      "displayMode": "icon",
+      "display": [
+        "monitor",
+        "vertical"
+      ]
+    },
+    {
+      "id": "sound",
+      "type": "audio",
+      "position": "right",
+      "details": true
+    },
+    {
+      "id": "menu-bar-items",
+      "type": "menuBarItems",
+      "position": "right",
+      "itemDisplay": "live",
+      "shown": [
+        "symbol",
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.battery"
+        },
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.wifi"
+        },
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.controlcenter"
+        }
+      ],
+      "display": [
+        "builtIn",
+        "monitor",
+        "vertical"
+      ],
+      "openOnHover": false,
+      "tooltip": null
+    },
+    {
+      "id": "clock",
+      "type": "clock",
+      "position": "right",
+      "format": "EEE d MMM  HH:mm",
+      "details": true,
+      "layout": {
+        "children": [
+          {
+            "field": "date",
+            "role": "secondary",
+            "type": "field"
+          },
+          {
+            "field": "time",
+            "role": "time",
+            "type": "field"
+          }
+        ],
+        "type": "row"
+      }
+    },
+    {
+      "id": "widget-7c996a0a",
+      "position": "left",
+      "type": "workspaces",
+      "display": null,
+      "workspace": {
+        "windows": null,
+        "focusedWindowStyle": null,
+        "magnification": null,
+        "previews": null,
+        "style": {
+          "show": "both",
+          "paddingHorizontal": 8,
+          "fontSize": 13
+        },
+        "appStyle": {
+          "fontName": "system",
+          "appIcons": "color",
+          "height": 24,
+          "width": 24,
+          "fontSize": 0
+        }
+      }
+    },
+    {
+      "details": true,
+      "id": "widget-240f3212",
+      "position": "notchRight",
+      "type": "network",
+      "display": [
+        "monitor",
+        "vertical"
+      ]
+    },
+    {
+      "id": "widget-4bf766c5",
+      "position": "right",
+      "type": "privacy"
+    }
+  ],
+  "packages": [
+    {
+      "enabled": true,
+      "id": "ai-usage",
+      "settings": {
+        "antigravity": "Off",
+        "antigravityModels": "Gemini",
+        "claude": "Off",
+        "claudeAccounts": "",
+        "codex": "Session and week",
+        "layout": "Stacked",
+        "meters": "Show",
+        "percentages": "Show",
+        "percentagesShow": "What's used",
+        "resetTimes": "Hide",
+        "updates": "Every 5 minutes"
+      },
+      "version": "1.8.0"
+    },
+    {
+      "enabled": true,
+      "id": "now-playing",
+      "settings": {
+        "barLook": "Compact",
+        "barWidth": 160
+      },
+      "version": "2.0.0"
+    }
+  ],
+  "widgetOrder": [
+    "apple",
+    "app-menu",
+    "ai-usage",
+    "widget-4bf766c5",
+    "sound",
+    "menu-bar-items",
+    "clock",
+    "widget-7c996a0a",
+    "widget-240f3212",
+    "now-playing"
+  ],
+  "widgetOverrides": {
+    "now-playing": {
+      "position": "notchLeft"
+    }
+  },
+  "profiles": [
+    {
+      "configuration": {
+        "bar": {
+          "followsWallpaper": false,
+          "style": {
+            "borderWidth": 6
+          },
+          "spacing": 2,
+          "height": 32,
+          "glass": {
+            "enabled": false,
+            "transparency": 1
+          }
+        },
+        "defaults": {
+          "appIcons": "color",
+          "fontWeight": "regular"
+        },
+        "workspaceDefaults": {
+          "indicator": "background",
+          "style": {
+            "foreground": "@token.textMuted",
+            "show": "both"
+          }
+        },
+        "widgetOverrides": {
+          "apple": {
+            "style": {
+              "fontWeight": "light"
+            }
+          },
+          "widget-240f3212": {
+            "style": {
+              "fontWeight": "light"
+            }
+          },
+          "clock": {
+            "style": {
+              "fontWeight": "light"
+            }
+          },
+          "widget-7c996a0a": {
+            "style": {
+              "accent": {
+                "dark": "@token.accent",
+                "light": "@token.surface"
+              },
+              "paddingVertical": 6,
+              "cornerRadius": 13
+            }
+          }
+        }
+      },
+      "name": "Clear edits",
+      "when": {
+        "theme": "clear"
+      }
+    }
+  ],
+  "workspaceSource": "spaces",
+  "providers": {
+    "network": {
+      "type": "network",
+      "units": "bytes"
+    }
+  }
+}
