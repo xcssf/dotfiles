@@ -94,7 +94,8 @@
         "style": {
           "show": "both",
           "paddingHorizontal": 8,
-          "fontSize": 13
+          "fontSize": 13,
+          "height": 18
         },
         "appStyle": {
           "fontName": "system",
