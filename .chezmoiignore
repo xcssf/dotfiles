@@ -4,8 +4,14 @@
 {{ end }}
 
 {{ if eq .chezmoi.os "linux" }}
+.atuin
+.atuin/**
+
 .config/amethyst/
 .config/amethyst/**
+
+.config/eza/
+.config/eza/**
 
 .config/opencode/
 .config/opencode/**
@@ -18,11 +24,20 @@
 
 .config/stablebar/
 .config/stablebar/**
+
+.hammerspoon/
+.hammerspoon/**
 {{ end }}
 
 {{ if eq .chezmoi.os "windows" }}
+.atuin
+.atuin/**
+
 .config/amethyst/
 .config/amethyst/**
+
+.config/eza/
+.config/eza/**
 
 .config/opencode/
 .config/opencode/**
@@ -38,4 +53,7 @@
 
 .config/stablebar/
 .config/stablebar/**
+
+.hammerspoon/
+.hammerspoon/**
 {{ end }}
