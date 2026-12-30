@@ -16,7 +16,7 @@ path+=("$HOME/.bun/bin")
 # Start the OrbStack shell in /home/audit instead of mirroring the macOS cwd
 orb() {
   if [ $# -eq 0 ]; then
-    command orb -w /home/audit
+    command orb -w ~
   else
     command orb "$@"
   fi
